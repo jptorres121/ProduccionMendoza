@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controllers.MainController"
+            prefWidth="1200" prefHeight="700">
+
+    <!-- MENU LATERAL -->
+    <left>
+        <VBox spacing="15" prefWidth="220" style="-fx-background-color:#393053;">
+            <padding>
+                <Insets top="20" left="15" right="15"/>
+            </padding>
+
+            <Label text="Biblioteca Mendoza" style="-fx-text-fill:white;">
+                <font>
+                    <Font size="20"/>
+                </font>
+            </Label>
+
+            <Separator/>
+
+            <Button text="Inicio" maxWidth="Infinity"/>
+
+            <Button text="Obras disponibles"
+                    maxWidth="Infinity"
+                    onAction="#abrirObrasDisponibles"/>
+
+            <Button text="Mis obras"
+                    maxWidth="Infinity"
+                    onAction="#abrirMisObras"/>
+
+            <Button text="Usuarios" maxWidth="Infinity"/>
+
+            <Button text="Configuración" maxWidth="Infinity"/>
+
+        </VBox>
+    </left>
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <HBox spacing="10" prefHeight="60">
+            <padding>
+                <Insets top="10" left="20" right="20"/>
+            </padding>
+
+            <TextField fx:id="txtBuscar"
+                       promptText="Buscar obras..."
+                       prefWidth="300"/>
+
+            <ComboBox fx:id="cmbFiltro"
+                      promptText="Filtro"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Administrador"/>
+
+            <Button text="Cerrar sesión"
+                    onAction="#cerrarSesion"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+
+        <VBox spacing="20">
+
+            <padding>
+                <Insets top="20" left="20" right="20"/>
+            </padding>
+
+            <!-- TITULO -->
+            <Label text="Obras disponibles">
+                <font>
+                    <Font size="18"/>
+                </font>
+            </Label>
+
+            <!-- TABLA DE OBRAS -->
+            <TableView fx:id="tablaObras"
+                       prefHeight="250">
+
+                <columns>
+
+                    <TableColumn fx:id="colTitulo"
+                                 text="Título"
+                                 prefWidth="250"/>
+
+                    <TableColumn fx:id="colAutor"
+                                 text="Autor"
+                                 prefWidth="200"/>
+
+                    <TableColumn fx:id="colPrecio"
+                                 text="Precio ($)"
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="colStock"
+                                 text="Stock"
+                                 prefWidth="100"/>
+
+                </columns>
+
+            </TableView>
+
+            <!-- FORMULARIO PARA AGREGAR OBRA -->
+            <VBox spacing="10">
+
+                <Label text="Agregar nueva obra">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Label>
+
+                <HBox spacing="10">
+
+                    <TextField fx:id="txtTitulo"
+                               promptText="Título"/>
+
+                    <TextField fx:id="txtAutor"
+                               promptText="Autor"/>
+
+                    <TextField fx:id="txtPrecio"
+                               promptText="Precio"/>
+
+                    <TextField fx:id="txtStock"
+                               promptText="Stock"/>
+
+                    <Button text="Agregar obra"
+                            onAction="#agregarObraManual"/>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- GRAFICA DE COMPRAS -->
+            <VBox spacing="10">
+
+                <Label text="Estadísticas de compras">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Label>
+
+                <BarChart fx:id="graficaCompras"
+                          title="Compras por libro"
+                          prefHeight="250">
+
+                    <xAxis>
+                        <CategoryAxis label="Libro"/>
+                    </xAxis>
+
+                    <yAxis>
+                        <NumberAxis label="Compras"/>
+                    </yAxis>
+
+                </BarChart>
+
+            </VBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

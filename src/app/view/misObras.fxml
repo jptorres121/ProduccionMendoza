@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.controllers.MisObrasController">
+
+    <Label text="Mis obras"/>
+
+    <TableView fx:id="tablaMisObras">
+
+        <columns>
+
+            <TableColumn fx:id="colTitulo" text="Título"/>
+            <TableColumn fx:id="colAutor" text="Autor"/>
+            <TableColumn fx:id="colPrecio" text="Precio"/>
+
+        </columns>
+
+    </TableView>
+
+</VBox>
