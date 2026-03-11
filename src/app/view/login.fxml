@@ -2,34 +2,18 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/17"
+<VBox alignment="CENTER" spacing="15"
+      xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="app.controllers.LoginController"
-      alignment="CENTER"
-      spacing="15"
-      prefWidth="400"
-      prefHeight="350">
+      fx:controller="app.controllers.LoginController">
 
-    <padding>
-        <Insets top="30"/>
-    </padding>
+    <Label text="Iniciar sesión"/>
 
-    <Label text="Sistema Mendoza">
-        <font>
-            <Font size="22"/>
-        </font>
-    </Label>
+    <TextField fx:id="txtUsuario" promptText="Usuario"/>
 
-    <TextField fx:id="txtCorreo"
-               promptText="Correo"/>
+    <PasswordField fx:id="txtPassword" promptText="Contraseña"/>
 
-    <PasswordField fx:id="txtPassword"
-                   promptText="Contraseña"/>
-
-    <Button text="Ingresar"
-            onAction="#login"/>
+    <Button text="Ingresar" onAction="#login"/>
 
 </VBox>

@@ -1,5 +1,6 @@
 package app.controllers;
 
+import app.database.BaseDatosSimulada;
 import app.models.Obra;
 
 import javafx.collections.FXCollections;
@@ -22,30 +23,42 @@ import javafx.beans.property.SimpleStringProperty;
 public class MainController {
 
     // TABLA
-    @FXML private TableView<Obra> tablaObras;
+    @FXML
+    private TableView<Obra> tablaObras;
 
-    @FXML private TableColumn<Obra,String> colTitulo;
-    @FXML private TableColumn<Obra,String> colAutor;
-    @FXML private TableColumn<Obra,Double> colPrecio;
-    @FXML private TableColumn<Obra,Integer> colStock;
+    @FXML
+    private TableColumn<Obra,String> colTitulo;
 
-    // CAMPOS DE TEXTO
-    @FXML private TextField txtTitulo;
-    @FXML private TextField txtAutor;
-    @FXML private TextField txtPrecio;
-    @FXML private TextField txtStock;
+    @FXML
+    private TableColumn<Obra,String> colAutor;
 
-    // BUSQUEDA
-    @FXML private TextField txtBuscar;
-    @FXML private ComboBox<String> cmbFiltro;
+    @FXML
+    private TableColumn<Obra,Double> colPrecio;
+
+    @FXML
+    private TableColumn<Obra,Integer> colStock;
+
+    // CAMPOS
+    @FXML
+    private TextField txtTitulo;
+
+    @FXML
+    private TextField txtAutor;
+
+    @FXML
+    private TextField txtPrecio;
+
+    @FXML
+    private TextField txtStock;
 
     // GRAFICA
-    @FXML private BarChart<String,Number> graficaCompras;
+    @FXML
+    private BarChart<String,Number> graficaCompras;
 
-    // LISTA DE OBRAS
+    // LISTA
     private ObservableList<Obra> listaObras = FXCollections.observableArrayList();
 
-    // INICIALIZACION
+    // INICIALIZAR
     @FXML
     public void initialize(){
 
@@ -61,17 +74,21 @@ public class MainController {
         colStock.setCellValueFactory(data ->
                 new SimpleObjectProperty<>(data.getValue().getStock()));
 
+        // CARGAR DATOS DEL ARRAY (BASE DE DATOS SIMULADA)
+        listaObras.addAll(BaseDatosSimulada.obras);
+
         tablaObras.setItems(listaObras);
 
-        generarDatosAutomaticos();
         generarGrafica();
     }
 
-    // AGREGAR OBRA MANUALMENTE
+    // AGREGAR OBRA
     @FXML
     private void agregarObraManual(){
 
         try{
+
+            int id = BaseDatosSimulada.obras.size() + 1;
 
             String titulo = txtTitulo.getText();
             String autor = txtAutor.getText();
@@ -79,8 +96,9 @@ public class MainController {
             double precio = Double.parseDouble(txtPrecio.getText());
             int stock = Integer.parseInt(txtStock.getText());
 
-            Obra obra = new Obra(titulo,autor,precio,stock);
+            Obra obra = new Obra(id,titulo,autor,precio,stock);
 
+            BaseDatosSimulada.obras.add(obra);
             listaObras.add(obra);
 
             generarGrafica();
@@ -93,22 +111,15 @@ public class MainController {
         }catch(Exception e){
 
             Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setHeaderText("Error");
-            alerta.setContentText("Verifique los datos ingresados");
+            alerta.setTitle("Error");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Datos inválidos");
             alerta.show();
+
         }
     }
 
-    // GENERAR LIBROS AUTOMATICOS
-    private void generarDatosAutomaticos(){
-
-        listaObras.add(new Obra("Satanás","Mario Mendoza",45000,10));
-        listaObras.add(new Obra("Akasha","Mario Mendoza",38000,8));
-        listaObras.add(new Obra("Scorpio City","Mario Mendoza",42000,6));
-        listaObras.add(new Obra("La melancolía de los feos","Mario Mendoza",39000,7));
-    }
-
-    // GENERAR GRAFICA
+    // GRAFICA
     private void generarGrafica(){
 
         graficaCompras.getData().clear();
@@ -128,7 +139,7 @@ public class MainController {
         graficaCompras.getData().add(serie);
     }
 
-    // ABRIR VENTANA OBRAS DISPONIBLES
+    // ABRIR OBRAS DISPONIBLES
     @FXML
     private void abrirObrasDisponibles(){
 
@@ -147,14 +158,10 @@ public class MainController {
 
             e.printStackTrace();
 
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setHeaderText("Error");
-            alerta.setContentText("No se pudo abrir la ventana de obras disponibles");
-            alerta.show();
         }
     }
 
-    // ABRIR VENTANA MIS OBRAS
+    // ABRIR MIS OBRAS
     @FXML
     private void abrirMisObras(){
 
@@ -173,10 +180,6 @@ public class MainController {
 
             e.printStackTrace();
 
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setHeaderText("Error");
-            alerta.setContentText("No se pudo abrir la ventana de mis obras");
-            alerta.show();
         }
     }
 
@@ -185,9 +188,11 @@ public class MainController {
     private void cerrarSesion(){
 
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setHeaderText("Sesión");
+        alerta.setTitle("Sesión");
+        alerta.setHeaderText(null);
         alerta.setContentText("Sesión cerrada correctamente");
         alerta.show();
+
     }
 
 }
