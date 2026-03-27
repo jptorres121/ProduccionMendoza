@@ -1,33 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<VBox alignment="CENTER" spacing="20"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="app.controllers.UsuarioController">
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="app.controllers.UsuarioController">
 
-    <padding>
-        <Insets top="40" right="40" bottom="40" left="40"/>
-    </padding>
+    <top>
+        <HBox alignment="CENTER" spacing="15">
+            <padding>
+                <Insets top="15" bottom="15"/>
+            </padding>
 
-    <Label text="Panel de Usuario" style="-fx-font-size:22"/>
+            <Button text="Mostrar obras disponibles" onAction="#mostrarDisponibles"/>
+            <Button text="Agregar obra a mis libros" onAction="#agregarObra"/>
+            <Button text="Borrar de mis libros" onAction="#borrarObra"/>
+            <Button text="Cerrar sesión" onAction="#cerrarSesion"/>
 
-    <Button text="Agregar libro"
-            prefWidth="200"
-            onAction="#agregarLibro"/>
+        </HBox>
+    </top>
 
-    <Button text="Borrar libro"
-            prefWidth="200"
-            onAction="#borrarLibro"/>
+    <center>
 
-    <Button text="Pagar libro"
-            prefWidth="200"
-            onAction="#pagarLibro"/>
+        <VBox spacing="20" alignment="CENTER">
 
-    <Button text="Cerrar sesión"
-            prefWidth="200"
-            onAction="#cerrarSesion"/>
+            <Label text="Obras Disponibles" style="-fx-font-size:18"/>
 
-</VBox>
+            <TableView fx:id="tablaDisponibles">
+
+                <columns>
+
+                    <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="200"/>
+                    <TableColumn fx:id="colAutor" text="Autor" prefWidth="180"/>
+                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="100"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="80"/>
+
+                </columns>
+
+            </TableView>
+
+
+            <Label text="Mis Libros" style="-fx-font-size:18"/>
+
+            <TableView fx:id="tablaMisLibros">
+
+                <columns>
+
+                    <TableColumn fx:id="colId2" text="ID" prefWidth="80"/>
+                    <TableColumn fx:id="colTitulo2" text="Título" prefWidth="200"/>
+                    <TableColumn fx:id="colAutor2" text="Autor" prefWidth="180"/>
+                    <TableColumn fx:id="colPrecio2" text="Precio" prefWidth="100"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

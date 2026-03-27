@@ -1,8 +1,8 @@
 package app.database;
 
+import app.models.Obra;
 import java.util.ArrayList;
 import java.util.List;
-import app.models.Obra;
 
 public class BaseDatosSimulada {
 
@@ -16,6 +16,11 @@ public class BaseDatosSimulada {
         obras.add(new Obra(4,"La melancolía de los feos","Mario Mendoza",39000,7));
         obras.add(new Obra(5,"Relato de un asesino","Mario Mendoza",41000,5));
 
+    }
+
+    // METODO PARA OBTENER TODAS LAS OBRAS
+    public static List<Obra> getObras(){
+        return obras;
     }
 
 }

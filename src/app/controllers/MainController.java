@@ -5,11 +5,14 @@ import app.models.Obra;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 
 import javafx.scene.Scene;
+import javafx.scene.Node;
+
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 
@@ -74,8 +77,8 @@ public class MainController {
         colStock.setCellValueFactory(data ->
                 new SimpleObjectProperty<>(data.getValue().getStock()));
 
-        // CARGAR DATOS DEL ARRAY (BASE DE DATOS SIMULADA)
-        listaObras.addAll(BaseDatosSimulada.obras);
+        // CARGAR DATOS
+        listaObras.addAll(BaseDatosSimulada.getObras());
 
         tablaObras.setItems(listaObras);
 
@@ -88,7 +91,7 @@ public class MainController {
 
         try{
 
-            int id = BaseDatosSimulada.obras.size() + 1;
+            int id = BaseDatosSimulada.getObras().size() + 1;
 
             String titulo = txtTitulo.getText();
             String autor = txtAutor.getText();
@@ -98,7 +101,7 @@ public class MainController {
 
             Obra obra = new Obra(id,titulo,autor,precio,stock);
 
-            BaseDatosSimulada.obras.add(obra);
+            BaseDatosSimulada.getObras().add(obra);
             listaObras.add(obra);
 
             generarGrafica();
@@ -119,7 +122,7 @@ public class MainController {
         }
     }
 
-    // GRAFICA
+    // GENERAR GRAFICA
     private void generarGrafica(){
 
         graficaCompras.getData().clear();
@@ -185,14 +188,26 @@ public class MainController {
 
     // CERRAR SESION
     @FXML
-    private void cerrarSesion(){
+    private void cerrarSesion(ActionEvent event) {
 
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("Sesión");
-        alerta.setHeaderText(null);
-        alerta.setContentText("Sesión cerrada correctamente");
-        alerta.show();
+        try {
 
+            Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/app/view/login.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            stage.setScene(scene);
+            stage.setTitle("Login");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
     }
 
 }

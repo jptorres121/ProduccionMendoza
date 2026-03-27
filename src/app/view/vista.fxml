@@ -61,8 +61,7 @@
 
             <Label text="Administrador"/>
 
-            <Button text="Cerrar sesión"
-                    onAction="#cerrarSesion"/>
+            <Button text="Cerrar sesión" onAction="#cerrarSesion"/>
         </HBox>
     </top>
 
