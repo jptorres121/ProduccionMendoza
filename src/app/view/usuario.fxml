@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="app.controllers.UsuarioController">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Panel de Usuario" style="-fx-font-size:22"/>
+
+    <Button text="Agregar libro"
+            prefWidth="200"
+            onAction="#agregarLibro"/>
+
+    <Button text="Borrar libro"
+            prefWidth="200"
+            onAction="#borrarLibro"/>
+
+    <Button text="Pagar libro"
+            prefWidth="200"
+            onAction="#pagarLibro"/>
+
+    <Button text="Cerrar sesión"
+            prefWidth="200"
+            onAction="#cerrarSesion"/>
+
+</VBox>

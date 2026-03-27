@@ -3,57 +3,52 @@ package app.controllers;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.scene.Node;
-
 import javafx.event.ActionEvent;
 
 public class LoginController {
 
     @FXML
-    private TextField txtUsuario;
+    private TextField txtCorreo;
 
     @FXML
     private PasswordField txtPassword;
 
     @FXML
-    private void login(ActionEvent event) {
+    private RadioButton rbUsuario;
 
-        String usuario = txtUsuario.getText();
-        String password = txtPassword.getText();
+    @FXML
+    private RadioButton rbAdmin;
 
-        if(usuario.equals("admin") && password.equals("1234")){
+    @FXML
+    private void ingresar(ActionEvent event) {
 
-            try{
+        try {
 
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/app/view/vista.fxml")
-                );
+            Stage stage = (Stage)((Node)event.getSource()).getScene().getWindow();
 
-                Stage stage = new Stage();
-                stage.setScene(new Scene(loader.load()));
-                stage.setTitle("Sistema de Obras");
+            if(rbUsuario.isSelected()){
 
-                stage.show();
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/app/view/usuario.fxml"));
+                Scene scene = new Scene(loader.load());
+                stage.setScene(scene);
+                stage.setTitle("Panel Usuario");
 
-                ((Stage)((Node)event.getSource()).getScene().getWindow()).close();
+            }else{
 
-            }catch(Exception e){
-
-                e.printStackTrace();
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/app/view/vista.fxml"));
+                Scene scene = new Scene(loader.load());
+                stage.setScene(scene);
+                stage.setTitle("Panel Administrador");
 
             }
 
-        }else{
-
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setHeaderText("Error de acceso");
-            alerta.setContentText("Usuario o contraseña incorrectos");
-            alerta.show();
-
+        }catch(Exception e){
+            e.printStackTrace();
         }
 
     }
